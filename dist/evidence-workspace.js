@@ -343,7 +343,7 @@ function evidenceSourceCard(ref, value, role) {
     ${value ? `<strong class="evidence-code">${esc(value)}</strong>` : ""}
     ${ref.locator ? `<p class="source-locator">${esc(ref.locator)}</p>` : ""}
     ${ref.excerpt ? `<blockquote>${esc(ref.excerpt)}</blockquote>` : "<p>The cited excerpt is unavailable.</p>"}
-    ${ref.english ? `<p lang="en"><b>English interpretation</b> ${esc(ref.english)}</p>` : ""}
+    ${ref.english ? `<p lang="en"><b>English interpretation</b> ${esc(ref.english)}</p>` : (window.TracewayTranslate?.block(ref.excerpt) || "")}
     ${
       item
         ? button(

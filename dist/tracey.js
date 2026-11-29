@@ -224,7 +224,7 @@ function bindTraceyFiles() {
         const name = sourceIndex.get(ref.sourceId).document.name;
         return `<li><button type="button" class="text-button tracey-citation" data-source="${esc(ref.sourceId)}" data-locator="${esc(ref.locator)}">${esc(name)}${ref.locator ? ` · ${esc(ref.locator)}` : ""}</button>
         ${ref.excerpt && ref.excerpt !== result.quote ? `<blockquote>${esc(ref.excerpt)}</blockquote>` : ""}
-        ${ref.english ? `<p><strong>English interpretation</strong> ${esc(ref.english)}</p>` : ""}</li>`;
+        ${ref.english ? `<p><strong>English interpretation</strong> ${esc(ref.english)}</p>` : (window.TracewayTranslate?.block(ref.excerpt) || "")}</li>`;
       }).join("")}</ol></details>` : ""}`;
     answerPanel.replaceChildren(reply);
     input.value = "";

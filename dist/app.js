@@ -71,7 +71,7 @@ function refsMarkup(refs) {
     .map((r) => {
       const item = sourceIndex.get(r.sourceId);
       if (!item) return "";
-      return `<article class="ref"><button class="text-button" data-source="${esc(r.sourceId)}" data-locator="${esc(r.locator)}">${icon("file", 15)}${esc(item.document.name)} · ${esc(r.locator)}</button><blockquote>${esc(r.excerpt)}</blockquote>${r.english ? `<p lang="en"><b>English interpretation</b> ${esc(r.english)}</p>` : ""}</article>`;
+      return `<article class="ref"><button class="text-button" data-source="${esc(r.sourceId)}" data-locator="${esc(r.locator)}">${icon("file", 15)}${esc(item.document.name)} · ${esc(r.locator)}</button><blockquote>${esc(r.excerpt)}</blockquote>${r.english ? `<p lang="en"><b>English interpretation</b> ${esc(r.english)}</p>` : (window.TracewayTranslate?.block(r.excerpt) || "")}</article>`;
     })
     .join("");
 }
@@ -425,7 +425,8 @@ function sourceView(id, locator, trigger) {
   const locatedPage = d.pages.find((p) => p.locator === locator);
   const page = locatedPage || (!sidePanel || !locator ? d.pages[0] : null);
   let hasLocatedRow = false;
-  let sheetRows = "";
+  let sheetRows = "",
+    sheetText = "";
   if (d.sheets?.length) {
     const rowNum = Number((locator || "").match(/row (\d+)/i)?.[1]);
     const sheet =
@@ -438,6 +439,7 @@ function sourceView(id, locator, trigger) {
       selected.length &&
       locator?.startsWith(sheet.name + " ·")
     );
+    sheetText = selected.map((r) => `Row ${r.row}: ${r.cells.join(" | ")}`).join("\n");
     sheetRows = `<h3>${esc(sheet.name)}</h3><div class="table-scroll"><table>${selected.map((r) => `<tr><th>Row ${r.row}</th>${r.cells.map((v) => `<td>${esc(v)}</td>`).join("")}</tr>`).join("")}</table></div>`;
   }
   if (s.blob)
@@ -459,7 +461,7 @@ function sourceView(id, locator, trigger) {
     : "";
   dialog(
     "Source record",
-    `<h2>${esc(d.name)}</h2><p>${esc(locator || page?.locator || "Workbook")} · ${mockWorkspace ? "sample source" : "private source"}</p><div class="import-actions">${fileLink}${web ? `<a class="button white" href="${esc(d.url)}" rel="noopener" target="_blank">Open source website</a>` : ""}${active ? button("Back to claim", `data-claim="${esc(active.id)}"`) : ""}</div>${web ? `<p>${esc(d.captureMode)} · ${esc(readableDate(d.capturedAt))}</p>` : ""}${(d.warnings || []).map((w) => `<p class="issue">${esc(w)}</p>`).join("")}${availability}${sheetRows}${page ? `<h3>${esc(page.locator)}</h3><pre class="raw">${esc(page.text)}</pre>` : ""}`,
+    `<h2>${esc(d.name)}</h2><p>${esc(locator || page?.locator || "Workbook")} · ${mockWorkspace ? "sample source" : "private source"}</p><div class="import-actions">${fileLink}${web ? `<a class="button white" href="${esc(d.url)}" rel="noopener" target="_blank">Open source website</a>` : ""}${active ? button("Back to claim", `data-claim="${esc(active.id)}"`) : ""}</div>${web ? `<p>${esc(d.captureMode)} · ${esc(readableDate(d.capturedAt))}</p>` : ""}${(d.warnings || []).map((w) => `<p class="issue">${esc(w)}</p>`).join("")}${availability}${sheetRows}${sheetRows && sheetText ? (window.TracewayTranslate?.block(sheetText, { preformatted: true }) || "") : ""}${page ? `<h3>${esc(page.locator)}</h3><pre class="raw">${esc(page.text)}</pre>${(window.TracewayTranslate?.block(page.text, { preformatted: true }) || "")}` : ""}`,
     sidePanel,
     trigger,
   );

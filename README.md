@@ -56,6 +56,7 @@ The server still rejects any `Host` header that is not loopback or listed in `TR
 | --- | --- | --- |
 | PDF.js 4 | Text and page coordinates from native PDFs | Browser |
 | Tesseract.js (English and French) | OCR for scanned pages and photos | Browser |
+| On-device French → English glossary translator (`dist/translate.js`) | Shows an English translation under any French page, spreadsheet row or cited excerpt, including French lines inside English documents. It is labelled as automatic so reviewers check the original. | Browser |
 | Deterministic extractors (`dist/extract.js`, `dist/reader.js`) | Joins BOM rows, receipts, invoices, certificates and declarations by part, supplier, lot and date | Browser |
 | OpenAI `gpt-4.1-mini` (optional) | Drafts a dashboard layout from a typed preference. It receives only that sentence and the widget order. | Server, only when `OPENAI_API_KEY` is set |
 | Public trade sources | Canada Gazette, Global Affairs Canada, CBSA, Federal Register, CBP, Secretaría de Economía, GDELT | Server fetch. Company data never leaves the browser. |

@@ -222,3 +222,16 @@ html[data-theme="dark"] .theme-toggle::after { content: "Light mode"; }
 .login-shell { position: relative; }
 .login-shell > .theme-toggle { position: absolute; top: 0; right: 0; }
 @media (max-width: 560px) { .theme-toggle::after { content: ""; } html[data-theme="dark"] .theme-toggle::after { content: ""; } .theme-toggle { padding: 5px 8px; } }
+
+/* Automatic French → English translation, both themes. */
+.auto-translation {
+  margin: 10px 0 4px;
+  padding: 10px 12px;
+  border-left: 3px solid var(--accent);
+  background: var(--surface-inset);
+  border-radius: 0 4px 4px 0;
+}
+.auto-translation > b { font-size: 0.82rem; }
+.auto-translation-note { display: block; color: var(--subtle); font-size: 0.74rem; margin: 2px 0 6px; }
+.auto-translation p { margin: 0; }
+.auto-translation pre.raw { margin: 0; white-space: pre-wrap; }
