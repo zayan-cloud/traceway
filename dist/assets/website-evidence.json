@@ -1,0 +1,40 @@
+[
+  {
+    "url": "https://avonbrook.fabieworks.com/",
+    "capturedAt": "2026-11-28T01:01:23+00:00",
+    "pages": [
+      {
+        "locator": "Home · manufacturing headline",
+        "text": "Precision brackets and welded assemblies, made in Stratford since 2003"
+      },
+      {
+        "locator": "Why Choose Avonbrook? · sourcing headline",
+        "text": "100% North American supply chain"
+      },
+      {
+        "locator": "Footer · facility municipality and country",
+        "text": "Stratford, ON N5A 9Z9, Canada"
+      }
+    ]
+  },
+  {
+    "url": "https://avonbrook.fabieworks.com/amb-series",
+    "capturedAt": "2026-11-28T01:01:23+00:00",
+    "pages": [
+      {
+        "locator": "AMB Series Variants · AMB-240 row",
+        "text": "AMB-240 | Hybrid steel/aluminium isolated equipment mount"
+      }
+    ]
+  },
+  {
+    "url": "https://avonbrook.fabieworks.com/quality",
+    "capturedAt": "2026-11-28T01:01:23+00:00",
+    "pages": [
+      {
+        "locator": "Quality · ISO 9001 quality system",
+        "text": "Every job at Avonbrook runs under our ISO 9001 quality system, from contract review through final inspection and release."
+      }
+    ]
+  }
+]

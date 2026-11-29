@@ -1,0 +1,17 @@
+# One-click deploy on Render (render.com → New → Blueprint → pick this repo).
+# Traceway uses the Python standard library only; no build step is needed.
+services:
+  - type: web
+    name: traceway
+    runtime: python
+    plan: free
+    buildCommand: "python3 -m compileall -q tools workspace_auth.py serve.py"
+    startCommand: "python3 serve.py --bind 0.0.0.0"
+    healthCheckPath: /
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.7"
+      # Render sets RENDER_EXTERNAL_HOSTNAME automatically and serve.py allows it.
+      # Add a custom domain here if you attach one:
+      # - key: TRACEWAY_PUBLIC_HOSTS
+      #   value: traceway.example.com

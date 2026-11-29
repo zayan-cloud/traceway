@@ -1,0 +1,542 @@
+#tracey-companion {
+  --tracey-edge: #c9b5f07a;
+  position: fixed;
+  right: max(18px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 8;
+  pointer-events: none;
+}
+
+body:has(#tracey-companion:not([hidden])) #main {
+  padding-bottom: max(132px, calc(116px + env(safe-area-inset-bottom)));
+}
+
+.tracey-launch {
+  pointer-events: auto;
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  border-radius: 14px;
+}
+
+.tracey-label,
+.tracey-reaction {
+  padding: 5px 9px;
+  border: 1px solid var(--tracey-edge);
+  border-radius: 999px;
+  background: #26202f;
+  color: #eee7fa;
+  box-shadow: 0 3px 13px #0006;
+  font-size: 0.75rem;
+  font-weight: 680;
+  line-height: 1.25;
+}
+
+.tracey-label {
+  display: grid;
+  align-items: center;
+  min-height: 36px;
+}
+
+.tracey-launch:hover .tracey-label {
+  background: #43354f;
+}
+
+.tracey-reaction {
+  position: absolute;
+  right: 45px;
+  bottom: 100%;
+  margin-bottom: 6px;
+  width: max-content;
+  max-width: 140px;
+  border-radius: 12px 12px 4px 12px;
+  color: var(--accent);
+}
+
+.tracey-pet {
+  --tracey-metal: linear-gradient(145deg, #b7a2de 6%, #776699 62%, #534674);
+  --tracey-edge: #c9b5f07a;
+  position: relative;
+  width: 5.5em;
+  height: 5.7em;
+  font-size: clamp(0.78rem, 1.9vw, 1rem);
+}
+
+.tracey-shadow {
+  position: absolute;
+  left: 17%;
+  bottom: 0;
+  width: 66%;
+  height: 9%;
+  border-radius: 50%;
+  background: #0008;
+}
+
+.tracey-robot {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 97%;
+  filter: drop-shadow(0 3px 5px #0c0915c9);
+}
+
+.tracey-head,
+.tracey-body,
+.tracey-arm,
+.tracey-leg {
+  position: absolute;
+  border: 1px solid var(--tracey-edge);
+  background: var(--tracey-metal);
+}
+
+.tracey-head {
+  inset: 17% 17% auto;
+  height: 42%;
+  border-radius: 29% 29% 32% 32%;
+  box-shadow: inset 0 3px 0 #eee3ff3d, 0 1px 2px #0009;
+  transform-origin: 50% 94%;
+}
+
+.tracey-antenna {
+  position: absolute;
+  bottom: 100%;
+  left: 57%;
+  width: 0.16em;
+  height: 0.7em;
+  border-radius: 4px;
+  background: #9b85c8;
+  transform: rotate(17deg);
+  transform-origin: 50% 100%;
+}
+
+.tracey-antenna::before {
+  position: absolute;
+  top: -0.19em;
+  left: -0.13em;
+  width: 0.42em;
+  height: 0.42em;
+  border-radius: 50%;
+  background: #e7d4ff;
+  box-shadow: 0 0 0.45em #ceb1ffb3;
+  content: "";
+}
+
+.tracey-screen {
+  position: absolute;
+  inset: 20% 11% 17%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20%;
+  padding-bottom: 7%;
+  border-radius: 32%;
+  border: 1px solid #332541;
+  background: #252032;
+  box-shadow: inset 0 2px 4px #0d0a14;
+  color: #ecdbff;
+}
+
+.tracey-eye {
+  width: 0.28em;
+  height: 0.42em;
+  border-radius: 8px;
+  background: currentColor;
+  box-shadow: 0 0 0.36em #cc9fff81;
+  transform: translate(var(--eye-x, 0), var(--eye-y, 0));
+}
+
+.tracey-mouth {
+  position: absolute;
+  top: 57%;
+  width: 0.43em;
+  height: 0.2em;
+  border: solid currentColor;
+  border-width: 0 1px 1px;
+  border-radius: 0 0 8px 8px;
+}
+
+.tracey-body {
+  inset: 56% 31% auto;
+  height: 25%;
+  border-radius: 28% 28% 32% 32%;
+  box-shadow: inset 0 0.14em #ddd2f42b;
+}
+
+.tracey-body::after {
+  position: absolute;
+  inset: 34% 32%;
+  border-radius: 4px;
+  border: 1px solid #5e4f80;
+  background: #30263d;
+  box-shadow: inset 0 0.1em #1e152d;
+  content: "";
+}
+
+.tracey-arm {
+  top: 60%;
+  width: 15%;
+  height: 22%;
+  border-radius: 50% 50% 37% 37%;
+  transform-origin: 50% 18%;
+}
+
+.tracey-arm-left {
+  left: 22%;
+  transform: rotate(26deg);
+}
+
+.tracey-arm-right {
+  right: 22%;
+  transform: rotate(-27deg);
+}
+
+.tracey-leg {
+  bottom: 3%;
+  width: 19%;
+  height: 23%;
+  border-radius: 32% 32% 30% 35%;
+  box-shadow: inset 0 -0.15em #33274182;
+}
+
+.tracey-leg-left {
+  left: 27%;
+  transform: rotate(8deg);
+}
+
+.tracey-leg-right {
+  right: 27%;
+  transform: rotate(-8deg);
+}
+
+#tracey-companion.tracey-waving .tracey-screen {
+  color: #fff5e4;
+}
+
+.tracey-avatar {
+  --tracey-color: #c6afe9;
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 1em;
+  height: 1em;
+  border: max(1px, 0.035em) solid #d4bff288;
+  border-radius: 34% 34% 39% 39%;
+  background: linear-gradient(145deg, #614a85, #342846 68%);
+  box-shadow: inset 0 1px 0 #e4d4fb40, 0 0 0 0.09em #b192db16;
+  color: var(--tracey-color);
+  font-size: 18px;
+}
+
+.tracey-avatar::before {
+  position: absolute;
+  inset: -0.10em 0 auto;
+  margin-inline: auto;
+  width: 0.19em;
+  height: 0.19em;
+  border-radius: 50%;
+  background: currentColor;
+  content: "";
+}
+
+.tracey-face {
+  display: flex;
+  gap: 0.13em;
+  align-items: center;
+  justify-content: center;
+  width: 0.68em;
+  height: 0.44em;
+  border-radius: 0.17em;
+  background: #21192e;
+}
+
+.tracey-face i {
+  width: 0.08em;
+  height: 0.13em;
+  border-radius: 0.06em;
+  background: currentColor;
+}
+
+#tracey-dialog {
+  width: min(530px, calc(100% - 24px));
+  max-height: calc(100dvh - 24px);
+  margin: auto;
+  padding: 0;
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: 0 20px 70px #0008;
+  overflow-y: auto;
+}
+
+#tracey-dialog::backdrop {
+  background: #09080cbd;
+}
+
+.tracey-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-raised);
+}
+
+.tracey-header .tracey-avatar {
+  font-size: 42px;
+}
+
+.tracey-header h2 {
+  font-size: 1.25rem;
+}
+
+.tracey-header-actions {
+  display: flex;
+  gap: 6px;
+  margin-inline-start: auto;
+}
+
+.tracey-hide {
+  white-space: nowrap;
+}
+
+.tracey-close {
+  min-width: 42px;
+  font-size: 1.2rem;
+}
+
+.tracey-restore {
+  margin-bottom: 0;
+}
+
+.tracey-restore[hidden] {
+  display: none;
+}
+
+.tracey-content,
+#tracey-form,
+#tracey-files-form,
+.tracey-preview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+
+.tracey-content {
+  padding: 18px 22px 22px;
+  gap: 16px;
+}
+
+.tracey-content[hidden],
+#tracey-file-answers:empty {
+  display: none;
+}
+
+.tracey-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding: 12px 22px 0;
+}
+
+.tracey-tools [aria-pressed="true"] {
+  color: var(--accent);
+  border-color: var(--accent-strong);
+  background: var(--selection);
+}
+
+#tracey-form label,
+#tracey-files-form label {
+  font-weight: 650;
+}
+
+#tracey-prompt,
+#tracey-question {
+  width: 100%;
+  resize: vertical;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--surface-inset);
+  color: var(--ink);
+  padding: 12px;
+  font: inherit;
+}
+
+.tracey-examples,
+.tracey-submit,
+.tracey-row-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.tracey-submit small,
+#tracey-feedback {
+  color: var(--muted);
+}
+
+.tracey-add-files {
+  justify-self: start;
+}
+
+#tracey-file-answers {
+  display: grid;
+  gap: 10px;
+  max-height: min(49dvh, 410px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 2px 5px 4px 2px;
+}
+
+.tracey-file-answer {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface-raised);
+  overflow-wrap: anywhere;
+}
+
+.tracey-file-answer h3 {
+  color: var(--accent);
+}
+
+.tracey-dance {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 10px;
+  color: var(--accent);
+  font-weight: 650;
+}
+
+.tracey-dance .tracey-pet {
+  display: inline-block;
+  font-size: 0.8rem;
+}
+
+.tracey-file-answer blockquote {
+  margin: 0;
+  padding: 4px 9px;
+  border-inline-start: 2px solid var(--line-strong);
+  color: var(--muted);
+}
+
+.tracey-answer-lines,
+.tracey-answer-sources ol {
+  margin-block: 0;
+  padding-inline-start: 18px;
+}
+
+.tracey-answer-sources li {
+  margin-block: 8px;
+}
+
+.tracey-answer-sources summary {
+  color: var(--accent);
+}
+
+.tracey-answer-sources .tracey-citation {
+  margin-block-end: 5px;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+#tracey-order {
+  display: grid;
+  gap: 6px;
+  padding-inline-start: 24px;
+}
+
+#tracey-order li {
+  padding: 5px 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-raised);
+}
+
+#tracey-order li > span:first-child {
+  margin-inline-end: 6px;
+}
+
+.tracey-row-controls {
+  display: inline-flex;
+}
+
+.tracey-row-controls .button {
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  justify-content: center;
+}
+
+#tracey-apply {
+  justify-self: start;
+}
+
+@media (max-width: 480px) {
+  .tracey-header, .tracey-tools, .tracey-content {
+    padding-inline: 14px;
+  }
+  #tracey-companion {
+    right: max(10px, env(safe-area-inset-right));
+    bottom: max(10px, env(safe-area-inset-bottom));
+  }
+  .tracey-label {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 360px) {
+  .tracey-header {
+    gap: 8px;
+  }
+
+  .tracey-header .tracey-avatar {
+    font-size: 34px;
+  }
+
+  .tracey-hide,
+  .tracey-close {
+    padding-inline: 8px;
+  }
+}
+
+@media (max-width: 850px) {
+  body:has(.sidebar.expanded) #tracey-companion {
+    visibility: hidden;
+  }
+}
+
+@media (max-height: 480px) {
+  .tracey-pet {
+    font-size: 0.7rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #tracey-companion.tracey-waving .tracey-arm-right {
+    animation: tracey-wave 880ms ease-in-out;
+  }
+  .tracey-dance .tracey-robot {
+    animation: tracey-shuffle 1450ms ease-in-out;
+  }
+  .tracey-dance .tracey-arm-right {
+    animation: tracey-wave 480ms ease-in-out 3 alternate;
+  }
+  @keyframes tracey-wave {
+    23%, 62% { transform: rotate(-132deg); }
+    42%, 78% { transform: rotate(-93deg); }
+  }
+  @keyframes tracey-shuffle {
+    17% { transform: translate(-5px, -4px) rotate(-14deg); }
+    34% { transform: translate(-6px, 0) rotate(-9deg); }
+    53% { transform: translate(6px, -7px) rotate(15deg); }
+    70% { transform: translate(8px, 0) rotate(9deg); }
+    85% { transform: translateY(-4px) rotate(-8deg); }
+  }
+}

@@ -1,0 +1,9 @@
+Offline evidence reader components
+
+Mozilla PDF.js 5.6.205 is distributed under Apache License 2.0. See pdf/LICENSE. PDF font and optional image decoder licenses are included alongside their assets.
+
+Tesseract.js 7.0.0 and tesseract.js-core run locally in a Web Worker. See ocr/LICENSE-tesseract.js.md, ocr/LICENSE, and the bundled script notices. Original projects: https://github.com/naptha/tesseract.js and https://github.com/naptha/tesseract.js-core.
+
+English and French model data are from tesseract-ocr/tessdata_fast (Apache License 2.0), https://github.com/tesseract-ocr/tessdata_fast. Original uncompressed SHA-256 digests:
+eng 7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2
+fra ced037562e8c80c13122dece28dd477d399af80911a28791a66a63ac1e3445ca

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en-CA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#f3f0e8" />
+    <meta
+      name="description"
+      content="Traceway helps manufacturers trace component origins, review trade evidence, and publish approved buyer passports."
+    />
+    <title>Traceway · Trade evidence workspace</title>
+    <link rel="icon" href="/assets/brand.svg?v=charcoal-20261127" />
+    <link rel="stylesheet" href="/styles.css?v=charcoal-20261127" />
+    <link rel="stylesheet" href="/front-door.css?v=file-to-map-20261129" />
+    <script defer src="/session.js"></script>
+    <script defer src="/front-door.js?v=sample-entry-20261129"></script>
+      <link rel="stylesheet" href="/theme.css?v=ledger-20261129" />
+  </head>
+  <body class="front-door" data-front-door="intro">
+    <a class="skip" href="#intro-main">Skip to content</a>
+    <header class="front-bar">
+      <div class="front-width front-bar-inner">
+        <a class="front-brand" href="/" aria-label="Traceway home"
+          ><img src="/assets/brand.svg" alt="" width="34" height="34" /><span
+            >Traceway</span
+          ></a
+        >
+        <a class="button front-secondary" href="/login" data-session-action
+          >Sign in</a
+        >
+      </div>
+    </header>
+    <main class="front-width intro-main" id="intro-main">
+      <section class="intro-hero" aria-labelledby="intro-title">
+        <div class="intro-copy">
+          <h1 id="intro-title">
+            Trace your supply chain. <span>Share the evidence.</span>
+          </h1>
+          <p>
+            Import product files to map component origins and shipments, review
+            CUSMA evidence, and share approved product details with buyers.
+          </p>
+          <div class="intro-actions">
+            <a
+              class="button primary front-primary"
+              href="/login#avonbrook-demo"
+              aria-describedby="intro-demo-note"
+              data-guest-demo
+              >Try Avonbrook demo</a
+            >
+            <a class="button front-secondary" href="/login" data-session-action
+              >Sign in</a
+            >
+          </div>
+          <p class="intro-demo-note" id="intro-demo-note" data-guest-demo>
+            Import your event copy of Avonbrook.zip. No account needed.
+          </p>
+          <a class="front-sample" href="/sample#dashboard">Use sample data</a>
+        </div>
+        <figure class="intro-globe">
+          <img
+            src="/assets/intro-globe.jpg"
+            alt=""
+            width="820"
+            height="410"
+            fetchpriority="high"
+          />
+          <figcaption>
+            <strong>Product Map</strong
+            ><span>Reviewed origins and evidenced shipments</span>
+          </figcaption>
+        </figure>
+      </section>
+      <section class="intro-features" aria-label="Workspace capabilities">
+        <article>
+          <span class="feature-icon" aria-hidden="true"
+            ><svg viewBox="0 0 24 24">
+              <path d="M12 22s7-5.2 7-12A7 7 0 0 0 5 10c0 6.8 7 12 7 12z" />
+              <circle cx="12" cy="10" r="2.4" /></svg
+          ></span>
+          <h2>Product Map</h2>
+          <p>
+            Follow reviewed material origins and documented shipments. Select a
+            location to see the evidence behind it.
+          </p>
+        </article>
+        <article>
+          <span class="feature-icon" aria-hidden="true"
+            ><svg viewBox="0 0 24 24">
+              <path
+                d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2M9 2h6v5H9zM8 12h8M8 16h8"
+              /></svg
+          ></span>
+          <h2>CUSMA Tracker</h2>
+          <p>
+            Trace each bill of materials entry to its supplier and source
+            documents. See which origins need review.
+          </p>
+        </article>
+        <article>
+          <span class="feature-icon" aria-hidden="true"
+            ><svg viewBox="0 0 24 24">
+              <rect x="3" y="4" width="18" height="16" rx="3" />
+              <path d="M8 9h8M8 13h8M8 17h4" /></svg
+          ></span>
+          <h2>Buyer Passport</h2>
+          <p>
+            Choose which product fields to share. Publish an approved snapshot
+            or export it as JSON.
+          </p>
+        </article>
+      </section>
+      <section class="intro-stats" aria-labelledby="stats-title">
+        <h2 id="stats-title">Avonbrook demo</h2>
+        <dl>
+          <div>
+            <dt>BOM inputs</dt>
+            <dd>9</dd>
+          </div>
+          <div>
+            <dt>Baseline sources</dt>
+            <dd>37</dd>
+          </div>
+          <div>
+            <dt>Dashboard layouts</dt>
+            <dd>3</dd>
+          </div>
+        </dl>
+      </section>
+    </main>
+    <footer class="front-width front-footer">
+      <a
+        href="https://www.naturalearthdata.com/"
+        target="_blank"
+        rel="noopener noreferrer"
+        >Globe geography by Natural Earth</a
+      >
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,120 @@
+[
+  {
+    "id": "origin-review",
+    "title": "Fictional customs origin evidence check",
+    "type": "official",
+    "status": "Official guidance",
+    "jurisdiction": "United States",
+    "topics": ["Origin", "Certification"],
+    "scope": {
+      "market": "United States",
+      "codes": [],
+      "excludedSectors": [],
+      "materialOrigins": ["United States"]
+    },
+    "summary": "A fictional reviewing authority asks for documentation for U.S.-origin inputs in goods entering the United States.",
+    "publisher": "Fictional test publisher",
+    "url": "https://example.invalid/origin-review",
+    "kind": "Test fixture",
+    "published": "2026-11-22",
+    "firstSeen": "2026-11-24T18:00:00+00:00",
+    "fetchedAt": "2026-11-24T18:00:00+00:00",
+    "fixture": true,
+    "verified": true
+  },
+  {
+    "id": "code-review",
+    "title": "Fictional final measure referencing HTS 8431.39",
+    "type": "official",
+    "status": "Final · future date",
+    "jurisdiction": "United States",
+    "topics": ["Classification", "Duties"],
+    "scope": {
+      "market": "United States",
+      "codes": ["843139"],
+      "excludedSectors": [],
+      "materialOrigins": []
+    },
+    "summary": "A fictional measure names one classification candidate. Applicable declared value and actual classification must be checked.",
+    "publisher": "Fictional test publisher",
+    "url": "https://example.invalid/code-review",
+    "kind": "Test fixture",
+    "published": "2026-11-22",
+    "firstSeen": "2026-11-24T18:00:00+00:00",
+    "fetchedAt": "2026-11-24T18:00:00+00:00",
+    "fixture": true,
+    "verified": true,
+    "effective": "2026-12-01"
+  },
+  {
+    "id": "consultation",
+    "title": "Fictional CUSMA joint review consultation",
+    "type": "official",
+    "status": "Consultation",
+    "jurisdiction": "Canada",
+    "topics": ["Joint review"],
+    "scope": {
+      "market": null,
+      "codes": [],
+      "excludedSectors": [],
+      "materialOrigins": []
+    },
+    "summary": "A fictional notice invites comments on the joint review.",
+    "publisher": "Fictional test publisher",
+    "url": "https://example.invalid/consultation",
+    "kind": "Test fixture",
+    "published": "2026-11-22",
+    "firstSeen": "2026-11-24T18:00:00+00:00",
+    "fetchedAt": "2026-11-24T18:00:00+00:00",
+    "fixture": true,
+    "verified": true,
+    "deadline": "2026-12-04"
+  },
+  {
+    "id": "autos",
+    "title": "Fictional steel requirement for passenger automobiles",
+    "type": "official",
+    "status": "Official guidance",
+    "jurisdiction": "United States",
+    "topics": ["Duties"],
+    "scope": {
+      "market": "United States",
+      "codes": [],
+      "excludedSectors": ["Automotive"],
+      "materialOrigins": []
+    },
+    "summary": "A fictional automotive-only notice names steel.",
+    "publisher": "Fictional test publisher",
+    "url": "https://example.invalid/autos",
+    "kind": "Test fixture",
+    "published": "2026-11-22",
+    "firstSeen": "2026-11-24T18:00:00+00:00",
+    "fetchedAt": "2026-11-24T18:00:00+00:00",
+    "fixture": true,
+    "verified": true
+  },
+  {
+    "id": "news-discovery",
+    "title": "Fictional publisher reports on the CUSMA joint review",
+    "type": "news",
+    "status": "Media coverage",
+    "jurisdiction": "Unverified",
+    "topics": ["Joint review"],
+    "scope": {
+      "market": null,
+      "codes": [],
+      "excludedSectors": [],
+      "materialOrigins": []
+    },
+    "summary": "Fictional publisher metadata for discovery-date and filter checks.",
+    "publisher": "Fictional test publisher",
+    "url": "https://example.invalid/news-discovery",
+    "kind": "Test fixture",
+    "published": "2026-11-22",
+    "firstSeen": "2026-11-24T18:00:00+00:00",
+    "fetchedAt": "2026-11-24T18:00:00+00:00",
+    "fixture": true,
+    "verified": false,
+    "discoveredAt": "2026-11-23T18:00:00+00:00"
+  }
+]

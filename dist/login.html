@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en-CA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#f3f0e8" />
+    <title>Sign in · Traceway</title>
+    <link rel="icon" href="/assets/brand.svg?v=charcoal-20261127" />
+    <link rel="stylesheet" href="/styles.css?v=charcoal-20261127" />
+    <link rel="stylesheet" href="/front-door.css?v=file-to-map-20261129" />
+    <script defer src="/session.js"></script>
+    <script defer src="/front-door.js?v=local-account-20261129"></script>
+      <link rel="stylesheet" href="/theme.css?v=ledger-20261129" />
+  </head>
+  <body class="front-door" data-front-door="login">
+    <main class="login-main">
+      <div class="login-shell">
+        <a class="front-brand" href="/" aria-label="Traceway home"
+          ><img src="/assets/brand.svg" alt="" width="34" height="34" /><span
+            >Traceway</span
+          ></a
+        >
+        <div class="login-options">
+          <section class="card login-card" aria-labelledby="login-title">
+            <h1 id="login-title">Sign in</h1>
+            <p class="login-summary">Open your manufacturer workspace.</p>
+            <form id="login-form" action="/api/auth/login" method="post">
+              <p class="login-error" id="login-error" role="alert" hidden></p>
+              <div id="local-setup-fields" hidden>
+                <label for="local-setup-code">Local setup code</label>
+                <input id="local-setup-code" name="code" type="text" disabled autocapitalize="none" spellcheck="false" aria-describedby="local-setup-help" />
+                <p id="local-setup-help">Copy the code from the terminal running Traceway. Choose a password with at least 12 characters.</p>
+              </div>
+              <label for="login-email">Email address</label>
+              <input
+                id="login-email"
+                name="email"
+                type="email"
+                autocomplete="username"
+                maxlength="254"
+                required
+              />
+              <label for="login-password">Password</label>
+              <div class="password-field">
+                <input
+                  id="login-password"
+                  name="password"
+                  type="password"
+                  autocomplete="current-password"
+                  maxlength="512"
+                  required
+                />
+                <button
+                  type="button"
+                  class="password-toggle"
+                  aria-controls="login-password"
+                >
+                  Show password
+                </button>
+              </div>
+              <button
+                type="submit"
+                class="button primary front-primary"
+                disabled
+              >
+                Sign in
+              </button>
+              <p id="login-status" role="status">Checking workspace access…</p>
+              <button id="local-setup-toggle" type="button" class="text-button" hidden>Create a local account</button>
+              <noscript>Enable JavaScript to sign in to Traceway.</noscript>
+            </form>
+          </section>
+          <section
+            class="card login-card login-demo"
+            id="avonbrook-demo"
+            aria-labelledby="demo-title"
+            tabindex="-1"
+          >
+            <h2 id="demo-title">Demo with your event files</h2>
+            <p id="demo-note">
+              Import your event copy of Avonbrook.zip to build a map in a
+              separate demo workspace. No account needed.
+            </p>
+            <p class="login-error" id="demo-error" role="alert" hidden></p>
+            <button
+              type="button"
+              id="open-demo"
+              class="button primary front-primary"
+              aria-describedby="demo-note"
+            >
+              Try Avonbrook demo
+            </button>
+            <div class="login-sample">
+              <h3>Fictional sample</h3>
+              <p>
+                Explore a populated map and example trade updates without
+                importing files.
+              </p>
+              <a class="front-sample" href="/sample#dashboard"
+                >Use sample data</a
+              >
+            </div>
+          </section>
+        </div>
+        <a class="back-home" href="/">Back to Traceway</a>
+      </div>
+    </main>
+  </body>
+</html>

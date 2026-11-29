@@ -1,0 +1,622 @@
+/* Functional layouts reuse the existing workspace controls and typography. */
+.flow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+.pad {
+  padding: 18px 20px;
+}
+.pad p,
+.modal-body p {
+  line-height: 1.5;
+  font-size: 0.91rem;
+  margin: 8px 0;
+  color: var(--muted);
+}
+.pad small,
+.import-actions + small {
+  color: var(--muted);
+}
+.metrics {
+  background: linear-gradient(110deg, var(--surface), var(--surface-raised));
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 36px;
+  padding: 16px 20px;
+  margin-bottom: 16px;
+}
+.metrics b {
+  display: block;
+  margin-top: 4px;
+}
+.import-actions,
+.dialog-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+.dialog-title {
+  font-size: 0.79rem;
+}
+.cell-note,
+.map-item small,
+.source-list small {
+  display: block;
+  font-size: 0.77rem;
+  line-height: 1.45;
+  color: var(--muted);
+  margin-top: 3px;
+}
+.table-scroll td {
+  vertical-align: top;
+}
+.map-item {
+  display: block;
+  padding: 8px 0;
+  width: 100%;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  font-weight: 600;
+}
+.map-item.selected {
+  color: var(--accent);
+  background: var(--selection);
+}
+.map-item small {
+  font-weight: 450;
+}
+.impact,
+.ref,
+.published > div {
+  border-top: 1px solid var(--line);
+  padding: 10px 0;
+}
+.ref blockquote {
+  margin: 6px 0;
+  padding-left: 9px;
+  border-left: 2px solid var(--selection-line);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 0.86rem;
+}
+.ref .text-button {
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+.raw {
+  max-height: 45vh;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+  font-size: 0.8rem;
+  background: var(--surface-inset);
+  padding: 10px;
+}
+.source-list {
+  list-style: none;
+  padding: 0;
+}
+.source-list li {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line);
+}
+.source-list li span {
+  padding-left: 8px;
+  color: var(--subtle);
+  font-size: 0.8rem;
+}
+.issue {
+  border-left: 3px solid var(--warning-line);
+  padding-left: 9px;
+}
+.modal-body label {
+  display: block;
+  font-size: 0.82rem;
+  margin-top: 10px;
+}
+.modal-body input:not([type="checkbox"]) {
+  display: block;
+  width: 100%;
+  padding: 8px;
+  background: var(--surface-inset);
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+}
+.modal-body h3 {
+  margin-top: 15px;
+}
+#import-progress {
+  margin-top: 10px;
+  font-size: 0.85rem;
+  color: var(--accent);
+}
+#import-progress:empty {
+  display: none;
+}
+.sidebar nav a {
+  font-size: 0.86rem;
+}
+.pad summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.table-scroll table {
+  min-width: 600px;
+}
+.permission-row input {
+  accent-color: var(--accent-strong);
+  width: 18px;
+  height: 18px;
+}
+.map-fallback-rows {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+#product-map #fallback-destination,
+#product-map .pad input[type="search"] {
+  background: var(--surface-inset);
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  padding: 6px 8px;
+}
+#product-map [data-fallback-mode][aria-pressed="true"] {
+  background: var(--selection);
+  border-color: var(--selection-line);
+}
+.map-stage svg {
+  aspect-ratio: 1000/505;
+}
+.table-scroll .table-link {
+  display: inline-block;
+}
+.source-list button {
+  overflow-wrap: anywhere;
+}
+.map-layout {
+  align-items: start;
+}
+#review-error {
+  color: var(--error);
+}
+
+.workspace-sign-out {
+  margin-bottom: 8px;
+}
+
+/* Buyer Passport editor and standalone buyer snapshot. */
+#passport-editor {
+  display: grid;
+  gap: 16px;
+}
+.passport-product {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.85rem 1.25rem;
+  padding: 17px 20px;
+}
+.passport-product h2 {
+  font-size: 1.08rem;
+  font-weight: 670;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.passport-product details {
+  font-size: 0.82rem;
+  margin-top: 5px;
+  color: var(--muted);
+}
+.passport-product p,
+.passport-publication > p {
+  color: var(--muted);
+  font-size: 0.88rem;
+  margin: 7px 0 0;
+}
+.passport-progress {
+  display: grid;
+  gap: 0.4rem;
+  min-width: min(100%, 195px);
+  font-size: 0.86rem;
+}
+.passport-progress progress {
+  width: 100%;
+  height: 6px;
+  appearance: none;
+  accent-color: var(--accent-strong);
+  border: 0;
+  border-radius: 8px;
+  background: var(--surface-raised);
+  overflow: hidden;
+}
+.passport-progress progress::-webkit-progress-bar {
+  background: var(--surface-raised);
+}
+.passport-progress progress::-webkit-progress-value {
+  background: var(--accent-strong);
+}
+.passport-progress progress::-moz-progress-bar {
+  background: var(--accent-strong);
+}
+.passport-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.passport-layout h2 {
+  font-size: 1.12rem;
+  margin: 0;
+}
+.passport-card-head,
+.passport-field,
+.passport-publish,
+.passport-publication {
+  padding: 15px 20px;
+}
+.passport-card-head p,
+.passport-field p,
+.passport-publish p {
+  color: var(--muted);
+  font-size: 0.86rem;
+  line-height: 1.45;
+  margin: 5px 0 0;
+  overflow-wrap: anywhere;
+}
+.passport-choices fieldset {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  min-inline-size: 0;
+}
+.passport-field {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 8px 12px;
+  border-top: 1px solid var(--line);
+}
+.passport-field input {
+  accent-color: var(--accent-strong);
+  inline-size: 17px;
+  block-size: 17px;
+  margin: 2px 0 0 0;
+}
+.passport-field label {
+  display: block;
+  min-width: 0;
+  font-weight: 640;
+  font-size: 0.93rem;
+  cursor: pointer;
+}
+.passport-field:has(input:disabled) label {
+  cursor: default;
+}
+.passport-field details,
+.passport-field a {
+  font-size: 0.81rem;
+  margin-top: 6px;
+  color: var(--accent);
+}
+.passport-field details ul {
+  padding-inline-start: 18px;
+  margin: 6px 0;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.passport-field a {
+  display: inline-block;
+}
+.passport-field .badge {
+  white-space: nowrap;
+}
+.passport-publish {
+  border-top: 1px solid var(--line);
+  background: var(--surface-inset);
+  border-radius: 0 0 10px 10px;
+}
+.passport-publish-line,
+.passport-preview-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.55rem 1rem;
+}
+.passport-publish-line strong {
+  font-size: 0.92rem;
+}
+.passport-publish .passport-privacy {
+  display: flex;
+  gap: 8px;
+  color: var(--muted);
+  margin-top: 13px;
+}
+.passport-privacy svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.passport-publish .passport-status:not(:empty) {
+  margin-top: 9px;
+  color: var(--success);
+}
+.passport-publish .passport-error:not(:empty) {
+  color: var(--warning);
+}
+.passport-publication {
+  background: linear-gradient(
+    150deg,
+    var(--surface-raised),
+    var(--surface) 65%
+  );
+}
+.passport-publication .passport-empty {
+  font-weight: 650;
+  color: var(--ink);
+  margin-top: 0.8rem;
+}
+.passport-publication [data-testid="snapshot"] {
+  margin: 0.9rem 0 1rem;
+}
+.passport-version {
+  font-size: 1.45rem;
+  font-weight: 680;
+  letter-spacing: -0.025em;
+  margin: 0.65rem 0 0.75rem;
+}
+.passport-publication dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(95px, 1fr));
+  margin: 0;
+  gap: 0.7rem 1rem;
+}
+.passport-publication dt {
+  font-size: 0.79rem;
+  color: var(--muted);
+}
+.passport-publication dd {
+  font-size: 0.91rem;
+  margin: 0.25rem 0 0;
+}
+.passport-more {
+  border-top: 1px solid var(--line);
+  padding-top: 0.8rem;
+  margin-top: 1rem;
+}
+.passport-more summary {
+  font-weight: 600;
+  font-size: 0.88rem;
+}
+.passport-more > button {
+  margin: 0.7rem 0;
+}
+.passport-index p {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+.passport-index .ref {
+  overflow-wrap: anywhere;
+}
+#modal:has(.passport-preview) {
+  width: min(920px, calc(100% - 24px));
+}
+.passport-preview-bar p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+.passport-preview {
+  display: block;
+  inline-size: 100%;
+  block-size: min(67dvh, 670px);
+  margin-top: 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--paper);
+}
+.buyer-shell main {
+  max-width: 950px;
+  padding: clamp(22px, 5vw, 54px) clamp(14px, 4vw, 30px);
+}
+.buyer-header {
+  margin-bottom: 1.25rem;
+}
+.buyer-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.89rem;
+  font-weight: 660;
+  color: var(--muted);
+}
+.buyer-header h1 {
+  margin: 0.6rem 0 0.4rem;
+  font-size: clamp(1.8rem, 6vw, 2.65rem);
+}
+.buyer-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.8rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.buyer-meta span + time {
+  padding-left: 0.8rem;
+  border-left: 1px solid var(--line);
+}
+.buyer-shell #passport {
+  display: grid;
+  gap: 0.8rem;
+  min-width: 0;
+}
+.buyer-field {
+  min-width: 0;
+  padding: clamp(13px, 3vw, 21px);
+  overflow-wrap: anywhere;
+}
+.buyer-field h2 {
+  color: var(--accent);
+  font-size: 0.92rem;
+  margin: 0;
+  font-weight: 680;
+}
+.buyer-field p {
+  margin: 0.45rem 0 0.55rem;
+  line-height: 1.45;
+}
+.buyer-identity {
+  background: linear-gradient(135deg, var(--selection), var(--surface) 67%);
+}
+.buyer-identity p {
+  font-size: clamp(1.05rem, 4vw, 1.42rem);
+  font-weight: 620;
+}
+.buyer-specs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 175px), 1fr));
+  gap: 0.8rem;
+}
+.buyer-references,
+.buyer-origin p {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.buyer-references {
+  display: block;
+  font-weight: 400;
+  margin: 0.2rem 0 0;
+}
+.buyer-origin table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  margin: 0.7rem 0;
+}
+.buyer-origin :is(th, td) {
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  padding: 0.55rem 0.35rem;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+.buyer-origin thead th {
+  color: var(--muted);
+  font-weight: 630;
+}
+.buyer-origin tbody th {
+  font-weight: 560;
+}
+.buyer-origin td {
+  width: 33%;
+}
+.buyer-origin .buyer-unshared {
+  color: var(--muted);
+}
+.buyer-shell .sample-buyer-label {
+  border: 1px solid var(--selection-line);
+  background: var(--selection);
+  color: var(--accent);
+  padding: 0.55rem 0.65rem;
+  border-radius: 0.45rem;
+  margin: 0;
+}
+.buyer-footnote {
+  color: var(--muted);
+  font-size: 0.8rem;
+  margin: 0;
+}
+@media (max-width: 825px) {
+  .passport-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 480px) {
+  .passport-card-head,
+  .passport-field,
+  .passport-publish,
+  .passport-product,
+  .passport-publication {
+    padding: 13px;
+  }
+  .passport-field {
+    grid-template-columns: 20px minmax(0, 1fr);
+    gap: 5px 9px;
+  }
+  .passport-field .badge {
+    grid-column: 2;
+    justify-self: start;
+    grid-row: 2;
+  }
+}
+
+.freight-panel {
+  margin-top: 1rem;
+}
+.freight-goods {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+  gap: 0.65rem;
+  margin-block: 0.75rem 1rem;
+}
+.freight-good {
+  min-width: 0;
+  padding: 0.8rem;
+  background: var(--surface-inset);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  scroll-margin-block: 1rem;
+}
+.freight-good:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.freight-good h3 {
+  margin: 0 0 0.15rem;
+  font-size: 1rem;
+}
+.freight-good header small,
+.freight-records small {
+  display: block;
+  line-height: 1.4;
+}
+.freight-total {
+  display: block;
+  color: var(--accent);
+  margin-top: 0.55rem;
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+.freight-records {
+  list-style: none;
+  padding: 0;
+  margin: 0.4rem 0 0;
+}
+.freight-records li {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 0.75rem;
+  padding-top: 0.4rem;
+  margin-top: 0.35rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+.freight-link {
+  color: var(--accent);
+  background: transparent;
+  border-color: transparent;
+  padding-inline: 0.25rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-align: left;
+}

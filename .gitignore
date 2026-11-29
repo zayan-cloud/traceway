@@ -1,0 +1,14 @@
+.DS_Store
+node_modules/
+*.zip
+*.eml
+*.xlsx
+*.pdf
+*.mp4
+*.webm
+private/
+.sites-runtime/
+.sites-checkout*/
+
+__pycache__/
+*.pyc
