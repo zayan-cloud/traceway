@@ -59,8 +59,55 @@ function asksTraceyToDance(prompt) {
 }
 
 function traceyDanceReply() {
-  return `<span class="tracey-dance">${traceyRobot()}<span>Beep boop.</span></span>`;
+  traceyDance();
+  return `<span class="tracey-dance">${traceyRobot()}<span>Beep boop! Watch me go.</span></span>`;
 }
+
+// Makes the corner robot dance for a few seconds. Triggered by typing "dance"
+// anywhere on the page, or by asking Tracey to dance in either text box.
+let traceyDanceTimer;
+function traceyDance() {
+  const companion = document.getElementById("tracey-companion");
+  if (!companion || companion.hidden) return;
+  const reaction = companion.querySelector(".tracey-reaction");
+  clearTimeout(traceyDanceTimer);
+  companion.classList.remove("tracey-dancing", "tracey-waving");
+  void companion.offsetWidth; // restart the animation if it is already running
+  companion.classList.add("tracey-dancing");
+  if (reaction) {
+    reaction.textContent = "Beep boop! 🎶";
+    reaction.hidden = false;
+  }
+  traceyDanceTimer = setTimeout(() => {
+    companion.classList.remove("tracey-dancing");
+    if (reaction) {
+      reaction.hidden = true;
+      reaction.textContent = "Oh, hi!";
+    }
+  }, 3800);
+}
+
+(() => {
+  let typed = "";
+  document.addEventListener("keydown", (event) => {
+    if (event.ctrlKey || event.metaKey || event.altKey || event.key.length !== 1) return;
+    const target = event.target;
+    const field = target.closest?.("input, textarea, select, [contenteditable='true']");
+    // Outside text fields, the letters d-a-n-c-e in a row start the dance.
+    if (field) return;
+    typed = (typed + event.key.toLowerCase()).slice(-5);
+    if (typed === "dance") {
+      typed = "";
+      traceyDance();
+    }
+  });
+  // Inside Tracey's text boxes, typing exactly "dance" starts the dance straight away.
+  document.addEventListener("input", (event) => {
+    const field = event.target;
+    if (!field.matches?.("#tracey-question, #tracey-dialog textarea, #tracey-dialog input[type='text']")) return;
+    if (field.value.trim().toLowerCase() === "dance") traceyDance();
+  });
+})();
 
 function mountTraceyCompanion() {
   const companion = el("tracey-companion");

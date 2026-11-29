@@ -16,199 +16,209 @@
 @font-face { font-family: "Source Serif"; src: url("/assets/fonts/source-serif-4-latin-600-normal.woff2") format("woff2"); font-weight: 500 800; font-display: swap; }
 @font-face { font-family: "Source Serif"; src: url("/assets/fonts/source-serif-4-latin-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
 
-:root {
-  --paper: #f3f0e8;
-  --rail: #ebe7dc;
-  --surface: #fbfaf6;
-  --surface-inset: #efebe1;
-  --surface-raised: #ffffff;
-  --line: #d9d3c5;
-  --line-strong: #8f887a;
-  --ink: #1b1d20;
-  --muted: #4c5056;
-  --subtle: #676b71;
-  --accent: #a8402a;          /* customs-stamp red, used sparingly */
-  --accent-strong: #1b1d20;   /* primary actions are ink, not colour */
-  --accent-hover: #34373c;
-  --selection: #e8e2d4;
-  --selection-hover: #e0d8c6;
-  --selection-line: #8f887a;
-  --on-accent: #fbfaf6;
-  --success: #24613f;
-  --success-surface: #e2ede3;
-  --warning: #8a5a00;
-  --warning-surface: #f6ecd3;
-  --warning-line: #d8b46a;
-  --error: #a3271b;
-  --shadow: #2a24180f;
-  --shadow-lg: #2a24182e;
-  --serif: "Source Serif", Georgia, "Times New Roman", serif;
-  --mono: "Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
-  color-scheme: light;
-  font-family: "Plex Sans", "Helvetica Neue", Arial, sans-serif;
-}
-
-body,
-.front-door {
-  background: var(--paper);
-}
-::selection { background: #f0d9cf; color: var(--ink); }
-
-/* Type: serif headings with normal tracking instead of the squeezed display face. */
-h1, h2, h3,
-.page-heading h1,
-.evidence-heading h1,
-.intro-copy h1,
-.login-card h1,
-.modal-heading h2,
-.pm-overview h2,
-.evidence-finding h2,
-.passport-version {
-  font-family: var(--serif);
-  letter-spacing: -0.012em !important;
-  font-weight: 600;
-}
-h3, .login-demo h2 { letter-spacing: -0.005em !important; }
-.page-heading h1, .evidence-heading h1 { font-size: clamp(1.9rem, 2.6vw, 2.35rem); }
-.intro-copy h1 { font-weight: 600; line-height: 1.04; }
-.intro-copy h1 span, .intro-copy h1 em { color: var(--accent) !important; font-style: italic; font-weight: 400; }
-.brand strong, .front-brand { letter-spacing: -0.01em !important; font-family: var(--serif); font-weight: 600; }
-.amount, .coverage-main b, .metrics b { letter-spacing: -0.01em !important; font-variant-numeric: tabular-nums; }
-
-/* Small caps-style labels and identifiers in monospace, like a drawing title block. */
-.nav-label, .context label, .detail-label, .table-scroll th, .evidence-table thead th,
-.pm-kicker, .pass-banner > span, .eyebrow, .kicker, .metrics span, .trade-kicker {
-  font-family: var(--mono);
-  letter-spacing: 0.06em !important;
-  font-weight: 500;
-}
-.part-text small, .table-scroll td small, code, .evidence-code, .source-locator {
-  font-family: var(--mono);
-  font-size: 0.78em;
-  letter-spacing: 0;
-}
-
 /* Programmatic heading focus (after navigation) should not draw a ring. */
 [tabindex="-1"]:focus:not(:focus-visible),
 h1[tabindex="-1"]:focus,
 h2[tabindex="-1"]:focus,
 main[tabindex="-1"]:focus { outline: none !important; }
 button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible,
-summary:focus-visible { outline: 2px solid var(--accent) !important; outline-offset: 2px; }
+summary:focus-visible { outline-offset: 2px; }
 
-/* Surfaces: hairlines, small radii, no glow. */
-.card, dialog, #tracey-dialog, .login-card, .intro-features, .intro-globe,
-.pm-shell, .pm-detail, .trade-map-panel, .tracey-file-answer, #pm-suggestions {
-  border-radius: 4px !important;
-  box-shadow: none !important;
-  border-color: var(--line) !important;
+/* Light "ledger" mode is the default. Dark mode (html[data-theme="dark"]) falls
+   through to the original charcoal and lavender stylesheets untouched. */
+html:not([data-theme="dark"]) {
+  & {
+    --paper: #f3f0e8;
+    --rail: #ebe7dc;
+    --surface: #fbfaf6;
+    --surface-inset: #efebe1;
+    --surface-raised: #ffffff;
+    --line: #d9d3c5;
+    --line-strong: #8f887a;
+    --ink: #1b1d20;
+    --muted: #4c5056;
+    --subtle: #676b71;
+    --accent: #a8402a;          /* customs-stamp red, used sparingly */
+    --accent-strong: #1b1d20;   /* primary actions are ink, not colour */
+    --accent-hover: #34373c;
+    --selection: #e8e2d4;
+    --selection-hover: #e0d8c6;
+    --selection-line: #8f887a;
+    --on-accent: #fbfaf6;
+    --success: #24613f;
+    --success-surface: #e2ede3;
+    --warning: #8a5a00;
+    --warning-surface: #f6ecd3;
+    --warning-line: #d8b46a;
+    --error: #a3271b;
+    --shadow: #2a24180f;
+    --shadow-lg: #2a24182e;
+    --serif: "Source Serif", Georgia, "Times New Roman", serif;
+    --mono: "Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+    color-scheme: light;
+    font-family: "Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  }
+
+  body,
+  .front-door {
+    background: var(--paper);
+  }
+  ::selection { background: #f0d9cf; color: var(--ink); }
+
+  /* Type: serif headings with normal tracking instead of the squeezed display face. */
+  h1, h2, h3,
+  .page-heading h1,
+  .evidence-heading h1,
+  .intro-copy h1,
+  .login-card h1,
+  .modal-heading h2,
+  .pm-overview h2,
+  .evidence-finding h2,
+  .passport-version {
+    font-family: var(--serif);
+    letter-spacing: -0.012em !important;
+    font-weight: 600;
+  }
+  h3, .login-demo h2 { letter-spacing: -0.005em !important; }
+  .page-heading h1, .evidence-heading h1 { font-size: clamp(1.9rem, 2.6vw, 2.35rem); }
+  .intro-copy h1 { font-weight: 600; line-height: 1.04; }
+  .intro-copy h1 span, .intro-copy h1 em { color: var(--accent) !important; font-style: italic; font-weight: 400; }
+  .brand strong, .front-brand { letter-spacing: -0.01em !important; font-family: var(--serif); font-weight: 600; }
+  .amount, .coverage-main b, .metrics b { letter-spacing: -0.01em !important; font-variant-numeric: tabular-nums; }
+
+  /* Small caps-style labels and identifiers in monospace, like a drawing title block. */
+  .nav-label, .context label, .detail-label, .table-scroll th, .evidence-table thead th,
+  .pm-kicker, .pass-banner > span, .eyebrow, .kicker, .metrics span, .trade-kicker {
+    font-family: var(--mono);
+    letter-spacing: 0.06em !important;
+    font-weight: 500;
+  }
+  .part-text small, .table-scroll td small, code, .evidence-code, .source-locator {
+    font-family: var(--mono);
+    font-size: 0.78em;
+    letter-spacing: 0;
+  }
+
+  /* Surfaces: hairlines, small radii, no glow. */
+  .card, dialog, #tracey-dialog, .login-card, .intro-features, .intro-globe,
+  .pm-shell, .pm-detail, .trade-map-panel, .tracey-file-answer, #pm-suggestions {
+    border-radius: 4px !important;
+    box-shadow: none !important;
+    border-color: var(--line) !important;
+  }
+  dialog, #tracey-dialog { box-shadow: 0 18px 50px var(--shadow-lg) !important; }
+  dialog::backdrop, #modal[data-evidence-panel]::backdrop { background: #1b1d2066 !important; }
+  .metrics, .passport-publication, .buyer-identity, .pass-banner {
+    background: var(--surface) !important;
+  }
+  .pass-banner { border-left: 3px solid var(--accent); }
+
+  /* Buttons: ink primary, outlined secondary. */
+  .button { border-radius: 3px; font-weight: 600; box-shadow: none; }
+  .button.primary, .front-primary { background: var(--ink) !important; border-color: var(--ink) !important; color: var(--on-accent) !important; }
+  .button.primary:hover:not(:disabled), .front-primary:hover { background: var(--accent-hover) !important; }
+  .button:not(.primary) { background: var(--surface-raised); border-color: var(--line-strong); }
+  .button:not(.primary):hover:not(:disabled) { background: var(--selection); }
+  .square { border-radius: 3px; }
+  a { text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); text-underline-offset: 3px; }
+  a:hover { text-decoration-color: var(--accent); }
+
+  /* Status chips read like ink stamps. */
+  .badge, .evidence-badge {
+    border-radius: 2px !important;
+    font-family: var(--mono);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-size: 0.64rem !important;
+    border: 1px solid currentColor;
+    background: transparent !important;
+  }
+  .evidence-badge.flagged, .badge.warn, .badge.warning { color: var(--error) !important; }
+  .evidence-badge.awaiting { color: var(--warning) !important; }
+  .evidence-badge.approved, .good { color: var(--success) !important; }
+
+  /* Shell. */
+  .sidebar { background: var(--rail) !important; border-inline-end: 1px solid var(--line); }
+  .sidebar nav a[aria-current="page"] { background: var(--surface) !important; border-color: var(--line) !important; font-weight: 600; }
+  .sidebar nav a[aria-current="page"]::before { background: var(--accent) !important; border-radius: 0 !important; }
+  .sidebar nav a:hover:not([aria-current="page"]) { background: var(--selection) !important; }
+  .topbar { background: var(--paper); border-bottom: 1px solid var(--line); }
+  .private-status { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.03em; }
+  .sample-notice, .evidence-sample {
+    background: var(--warning-surface) !important;
+    border: 1px dashed var(--warning-line) !important;
+    border-radius: 3px !important;
+  }
+
+  /* Tables: ruled ledger rows. */
+  .table-scroll table, .evidence-table { border-collapse: collapse; }
+  .table-scroll th, .evidence-table thead th { color: var(--subtle); font-size: 0.66rem !important; background: var(--surface-inset); }
+  .table-scroll tbody tr:hover, .evidence-table tbody tr:hover { background: #f6f2e8; }
+
+  /* Landing and sign-in. */
+  .front-door { background-image: none !important; }
+  .intro-globe { background: #1c2430 !important; border-color: #1c2430 !important; }
+  .intro-globe figcaption { background: linear-gradient(transparent, #1c2430f2 60%) !important; color: #eef0f2; }
+  .intro-globe figcaption * { color: inherit; }
+  .intro-features { background: var(--surface) !important; }
+  .intro-features svg, .map-card h2 svg, .section-title > svg { color: var(--accent) !important; }
+
+  /* Map stage: a dark chart inset with its own palette, no starfield or purple glow. */
+  .pm-stage, .trade-map-panel .pm-stage, .intro-globe {
+    --ink: #eef0f2;
+    --muted: #b9c0c9;
+    --subtle: #9aa3ad;
+    --line: #3a4552;
+    --line-strong: #6b7785;
+    --surface: #222c38;
+    --surface-raised: #2a3542;
+    --surface-inset: #18202a;
+    --selection: #2f3b49;
+    --accent: #f08a6c;
+    --accent-strong: #eef0f2;
+    --on-accent: #1b1d20;
+    --pm-text: #eef0f2;
+    --pm-muted: #b9c0c9;
+    --pm-border: #3a4552;
+    --pm-accent: #f08a6c;
+    --pm-panel: #222c38f2;
+    color: var(--ink);
+  }
+  .pm-stage { background: #18202a !important; }
+  .pm-stage::after, .pm-stars, .pm-stars::before, .pm-stars::after { background: none !important; opacity: 0 !important; }
+  .pm-pin .pm-pin-label { background: #222c38f2 !important; box-shadow: 0 2px 8px #0006 !important; }
+  .pm-pin::before { background: linear-gradient(90deg, #f08a6c, #f08a6c55) !important; }
+
+  /* Form controls. */
+  input, select, textarea { background: var(--surface-raised); border-color: var(--line-strong); }
+  .switch i { background: var(--line) !important; }
+
+  /* Evidence heading sample tag sits inline instead of stretching across the row. */
+  .evidence-sample { display: inline-flex !important; width: auto !important; padding: 4px 10px !important; gap: 10px; align-items: center; }
+  .evidence-sample .badge { border: 0 !important; padding: 0 !important; color: var(--warning) !important; }
+  .front-bar { background: var(--paper) !important; border-bottom: 1px solid var(--line); }
+  .pm-stage .pm-pin .pm-pin-label { color: #eef0f2 !important; }
+  .brand img, .front-brand img { content: url("/assets/brand-light.svg"); }
+  button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible,
+  summary:focus-visible { outline: 2px solid var(--accent) !important; }
 }
-dialog, #tracey-dialog { box-shadow: 0 18px 50px var(--shadow-lg) !important; }
-dialog::backdrop, #modal[data-evidence-panel]::backdrop { background: #1b1d2066 !important; }
-.metrics, .passport-publication, .buyer-identity, .pass-banner {
-  background: var(--surface) !important;
+
+/* Theme switch, shown in both modes. */
+.theme-toggle {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 32px; padding: 5px 10px;
+  border: 1px solid var(--line-strong); border-radius: 6px;
+  background: var(--surface); color: var(--ink);
+  font: inherit; font-size: 0.78rem; font-weight: 600; cursor: pointer;
 }
-.pass-banner { border-left: 3px solid var(--accent); }
-
-/* Buttons: ink primary, outlined secondary. */
-.button { border-radius: 3px; font-weight: 600; box-shadow: none; }
-.button.primary, .front-primary { background: var(--ink) !important; border-color: var(--ink) !important; color: var(--on-accent) !important; }
-.button.primary:hover:not(:disabled), .front-primary:hover { background: var(--accent-hover) !important; }
-.button:not(.primary) { background: var(--surface-raised); border-color: var(--line-strong); }
-.button:not(.primary):hover:not(:disabled) { background: var(--selection); }
-.square { border-radius: 3px; }
-a { text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); text-underline-offset: 3px; }
-a:hover { text-decoration-color: var(--accent); }
-
-/* Status chips read like ink stamps. */
-.badge, .evidence-badge {
-  border-radius: 2px !important;
-  font-family: var(--mono);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  font-size: 0.64rem !important;
-  border: 1px solid currentColor;
-  background: transparent !important;
-}
-.evidence-badge.flagged, .badge.warn, .badge.warning { color: var(--error) !important; }
-.evidence-badge.awaiting { color: var(--warning) !important; }
-.evidence-badge.approved, .good { color: var(--success) !important; }
-
-/* Shell. */
-.sidebar { background: var(--rail) !important; border-inline-end: 1px solid var(--line); }
-.sidebar nav a[aria-current="page"] { background: var(--surface) !important; border-color: var(--line) !important; font-weight: 600; }
-.sidebar nav a[aria-current="page"]::before { background: var(--accent) !important; border-radius: 0 !important; }
-.sidebar nav a:hover:not([aria-current="page"]) { background: var(--selection) !important; }
-.topbar { background: var(--paper); border-bottom: 1px solid var(--line); }
-.private-status { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.03em; }
-.sample-notice, .evidence-sample {
-  background: var(--warning-surface) !important;
-  border: 1px dashed var(--warning-line) !important;
-  border-radius: 3px !important;
-}
-
-/* Tables: ruled ledger rows. */
-.table-scroll table, .evidence-table { border-collapse: collapse; }
-.table-scroll th, .evidence-table thead th { color: var(--subtle); font-size: 0.66rem !important; background: var(--surface-inset); }
-.table-scroll tbody tr:hover, .evidence-table tbody tr:hover { background: #f6f2e8; }
-
-/* Landing and sign-in. */
-.front-door { background-image: none !important; }
-.intro-globe { background: #1c2430 !important; border-color: #1c2430 !important; }
-.intro-globe figcaption { background: linear-gradient(transparent, #1c2430f2 60%) !important; color: #eef0f2; }
-.intro-globe figcaption * { color: inherit; }
-.intro-features { background: var(--surface) !important; }
-.intro-features svg, .map-card h2 svg, .section-title > svg { color: var(--accent) !important; }
-
-/* Map stage: a dark chart inset with its own palette, no starfield or purple glow. */
-.pm-stage, .trade-map-panel .pm-stage, .intro-globe {
-  --ink: #eef0f2;
-  --muted: #b9c0c9;
-  --subtle: #9aa3ad;
-  --line: #3a4552;
-  --line-strong: #6b7785;
-  --surface: #222c38;
-  --surface-raised: #2a3542;
-  --surface-inset: #18202a;
-  --selection: #2f3b49;
-  --accent: #f08a6c;
-  --accent-strong: #eef0f2;
-  --on-accent: #1b1d20;
-  --pm-text: #eef0f2;
-  --pm-muted: #b9c0c9;
-  --pm-border: #3a4552;
-  --pm-accent: #f08a6c;
-  --pm-panel: #222c38f2;
-  color: var(--ink);
-}
-.pm-stage { background: #18202a !important; }
-.pm-stage::after, .pm-stars, .pm-stars::before, .pm-stars::after { background: none !important; opacity: 0 !important; }
-.pm-pin .pm-pin-label { background: #222c38f2 !important; box-shadow: 0 2px 8px #0006 !important; }
-.pm-pin::before { background: linear-gradient(90deg, #f08a6c, #f08a6c55) !important; }
-
-/* Tracey: a quiet text control instead of a mascot that covers table columns. */
-.tracey-pet, .tracey-shadow, .tracey-reaction { display: none !important; }
-.tracey-launch { gap: 0; }
-.tracey-label {
-  background: var(--ink) !important;
-  color: var(--on-accent) !important;
-  border: 1px solid var(--ink) !important;
-  border-radius: 3px !important;
-  box-shadow: 0 6px 18px var(--shadow-lg) !important;
-  font-family: var(--mono);
-  letter-spacing: 0.04em;
-  padding: 7px 12px !important;
-}
-.tracey-launch:hover .tracey-label { background: var(--accent-hover) !important; }
-body:has(#tracey-companion:not([hidden])) #main { padding-bottom: 84px !important; }
-.tracey-avatar { background: var(--ink) !important; box-shadow: none !important; border-radius: 3px !important; }
-
-/* Form controls. */
-input, select, textarea { background: var(--surface-raised); border-color: var(--line-strong); }
-.switch i { background: var(--line) !important; }
-
-/* Evidence heading sample tag sits inline instead of stretching across the row. */
-.evidence-sample { display: inline-flex !important; width: auto !important; padding: 4px 10px !important; gap: 10px; align-items: center; }
-.evidence-sample .badge { border: 0 !important; padding: 0 !important; color: var(--warning) !important; }
-.front-bar { background: var(--paper) !important; border-bottom: 1px solid var(--line); }
-.pm-stage .pm-pin .pm-pin-label { color: #eef0f2 !important; }
+.theme-toggle:hover { background: var(--selection); }
+.theme-toggle svg { width: 15px; height: 15px; }
+.topbar .theme-toggle { margin-inline-start: 12px; }
+.front-bar .theme-toggle { margin-inline-start: auto; margin-inline-end: 10px; }
+.theme-toggle::before { content: "☾"; font-size: 0.95rem; line-height: 1; }
+.theme-toggle::after { content: "Dark mode"; }
+html[data-theme="dark"] .theme-toggle::before { content: "☀"; }
+html[data-theme="dark"] .theme-toggle::after { content: "Light mode"; }
+.login-shell { position: relative; }
+.login-shell > .theme-toggle { position: absolute; top: 0; right: 0; }
+@media (max-width: 560px) { .theme-toggle::after { content: ""; } html[data-theme="dark"] .theme-toggle::after { content: ""; } .theme-toggle { padding: 5px 8px; } }

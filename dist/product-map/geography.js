@@ -11,13 +11,62 @@ export const coordinates = Object.freeze({
   Toledo: [-83.54, 41.65],
   Taichung: [120.67, 24.15],
   Toronto: [-79.38, 43.65],
+  Hamilton: [-79.87, 43.26],
+  Mississauga: [-79.64, 43.59],
+  Kitchener: [-80.49, 43.45],
+  Windsor: [-83.03, 42.31],
+  Montreal: [-73.57, 45.5],
+  Saguenay: [-71.07, 48.43],
+  Vancouver: [-123.12, 49.28],
+  Cleveland: [-81.69, 41.5],
+  Detroit: [-83.05, 42.33],
+  Chicago: [-87.63, 41.88],
+  Pittsburgh: [-79.99, 40.44],
+  Buffalo: [-78.88, 42.89],
+  Monterrey: [-100.32, 25.69],
+  Saltillo: [-101.0, 25.42],
+  Kaohsiung: [120.3, 22.63],
 });
 const cityRegion = {
   Stratford: ["Canada", "Ontario"],
   Toronto: ["Canada", "Ontario"],
+  Hamilton: ["Canada", "Ontario"],
+  Mississauga: ["Canada", "Ontario"],
+  Kitchener: ["Canada", "Ontario"],
+  Windsor: ["Canada", "Ontario"],
+  Montreal: ["Canada", "Quebec"],
+  Saguenay: ["Canada", "Quebec"],
+  Vancouver: ["Canada", "British Columbia"],
   Toledo: ["United States", "Ohio"],
+  Cleveland: ["United States", "Ohio"],
+  Detroit: ["United States", "Michigan"],
+  Chicago: ["United States", "Illinois"],
+  Pittsburgh: ["United States", "Pennsylvania"],
+  Buffalo: ["United States", "New York"],
+  Monterrey: ["Mexico", "Nuevo León"],
+  Saltillo: ["Mexico", "Coahuila"],
   Taichung: ["Taiwan", null],
+  Kaohsiung: ["Taiwan", null],
 };
+// Supplier sites named in supplier records. An origin claim stays a country-level
+// legal fact; the marker sits at the supplier's city when that city is in the same
+// country, so the map shows where the evidence actually comes from.
+const supplierCity = {
+  "Granite Bay Steel": "Hamilton",
+  "Lakecross Tube": "Cleveland",
+  "Métaux du Pin": "Saguenay",
+  "Eastern Arc Elastomers": "Kaohsiung",
+  "Sierra Trial Components": "Monterrey",
+  "Lakepoint Fasteners": "Chicago",
+  "Maple Trial Finishes": "Mississauga",
+};
+function originGeography(part, country) {
+  const normalized = country === "USA" ? "United States" : country;
+  const city = supplierCity[part?.supplier];
+  if (city && normalized && cityRegion[city]?.[0] === normalized)
+    return geography(city, "city");
+  return geography(country, "country");
+}
 export const valid = (pair) =>
   Array.isArray(pair) &&
   pair.length === 2 &&
@@ -101,7 +150,7 @@ export function adapt(model, mode, destinationId) {
       kind: "origin",
       freight: ctx.freight?.byGood.get(part.id)?.summary,
       freightGoodId: ctx.freight ? part.id : null,
-      ...geography(country, "country"),
+      ...originGeography(part, country),
     };
   });
   const shipments = [
@@ -196,7 +245,10 @@ export function tradeGeography(model, entries) {
             kind: "trade-record",
             name: row.label,
             description: row.evidence,
-            ...geography(claim.effective || claim.value, "country"),
+            ...originGeography(
+              model.parts?.find((p) => p.id === claim.component),
+              claim.effective || claim.value,
+            ),
           };
       }
       if (add(location, item, impact.priority)) linked = true;

@@ -5,6 +5,7 @@ uniform vec3 front,right,up;
 uniform sampler2D atlas;
 uniform bool hasAtlas;
 uniform float zoom;
+uniform float dark;
 const vec3 light = vec3(-.448,.591,.670);
 float gridStroke(float coordinate, float width, float projectedPixel){
   // Normalize the angular spacing to the screen so the grid stays a hairline as the camera moves.
@@ -26,7 +27,7 @@ void main(){
     float edge=r-1.;
     float facing=clamp(dot(normalize(plane),normalize(light.xy)),0.,1.);
     float halo=(.32*exp(-160.*edge)+.12*exp(-38.*edge))*(.48+.52*facing);
-    gl_FragColor=vec4(mix(vec3(.26,.31,.36),vec3(.56,.63,.70),facing),halo);
+    gl_FragColor=vec4(mix(mix(vec3(.26,.31,.36),vec3(.34,.28,.52),dark),mix(vec3(.56,.63,.70),vec3(.48,.57,.82),dark),facing),halo);
     return;
   }
   float z=sqrt(max(0.,1.-r*r));
@@ -35,7 +36,7 @@ void main(){
   vec3 map=hasAtlas?texture2D(atlas,uv).rgb:vec3(.067,.102,.176);
   float facing=clamp(dot(vec3(plane,z),light),0.,1.);
   vec3 shade=map*(.78+.30*facing)+vec3(.014,.012,.026);
-  shade+=vec3(.045,.052,.062)*pow(1.-z,4.);
+  shade+=mix(vec3(.045,.052,.062),vec3(.057,.046,.11),dark)*pow(1.-z,4.);
   if(zoom<8.){
     // Fifteen-degree lines with a stronger stroke every thirty degrees.
     float pixel=3.82/max(radius*max(z,.16),1.);
@@ -43,7 +44,7 @@ void main(){
     float minor=max(gridStroke(uv.x*24.,.89,longitudePixel),gridStroke(uv.y*12.,.89,pixel));
     float major=max(gridStroke(uv.x*12.,1.18,longitudePixel*.5),gridStroke(uv.y*6.,1.18,pixel*.5));
     float strength=(.19*minor+.28*major)*smoothstep(.035,.42,z)*(1.-smoothstep(2.7,8.,zoom));
-    shade=mix(shade,vec3(.52,.58,.64),strength);
+    shade=mix(shade,mix(vec3(.52,.58,.64),vec3(.45,.53,.73),dark),strength);
   }
   gl_FragColor=vec4(shade,1.);
 }`;
@@ -141,6 +142,7 @@ export function createSphere(canvas, onLoss) {
       "up",
       "hasAtlas",
       "zoom",
+      "dark",
     ].map((name) => [name, gl.getUniformLocation(program, name)]),
   );
   canvas.addEventListener("webglcontextlost", onLoss);
@@ -157,6 +159,8 @@ export function createSphere(canvas, onLoss) {
         gl.uniform3fv(uniforms[k], frame[k]);
       gl.uniform1i(uniforms.hasAtlas, !!current);
       gl.uniform1f(uniforms.zoom, zoom);
+      // Dark mode restores the original violet globe; light mode uses neutral slate.
+      gl.uniform1f(uniforms.dark, document.documentElement.dataset.theme === "dark" ? 1 : 0);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     },
     destroy() {

@@ -75,3 +75,12 @@ The local browser run finished the source refresh at **2026-11-28 18:38:46 UTC**
 | Added `render.yaml` and `Procfile` for one-click hosting. | A fresh checkout without `private/` started, created the cache and fetched the live sources. |
 
 ZIP-dependent suites (`acceptance`, `onboarding`, `trade-updates`, `tracey-files`) were not rerun because the event archive was not available to the reviewer. Rerun them with your copy of `Avonbrook.zip` before submitting.
+
+## 29 November, second pass
+
+| Change | Verification |
+| --- | --- |
+| Light/dark switch on the landing, sign-in and workspace pages. Light is the ledger theme; dark restores the original charcoal and lavender theme, including the violet globe. The choice is saved per browser and applied before first paint. | Toggled on the landing page and kept after sign-in. Screenshots of both modes on the map. |
+| Sample origins plot at the supplier's city (Hamilton, Cleveland, Saguenay, Kaohsiung, Monterrey) when that city is in the claimed origin country; otherwise at country level. The origin claim itself stays a country-level fact. The sample adds Detroit, Monterrey and Montreal buyer dispatches. | The map lists "Stainless clevis pin kit · Monterrey · Approximate city-level location". Buyer destinations: Toledo, Toronto, Detroit, Monterrey, Montreal. |
+| The Tracey robot is back. Typing "dance" anywhere outside a text field, or asking Tracey to dance in either text box, starts a four-second dance. | The `tracey-dancing` state was applied after typing "dance". The Tracey suite passes. |
+| Sample-count expectations updated in `tests/evidence-workspace.cjs` (28 sources) and `tests/trade-map.cjs` (5 buyers, cluster-aware route click). | All seven browser suites and the Python tests pass. |

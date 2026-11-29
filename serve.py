@@ -23,7 +23,7 @@ DASHBOARD = PROJECT / 'templates' / 'dashboard.html'
 PUBLIC_FILES = {'/', '/index.html', '/login.html', '/buyer.html', '/buyer.js',
                 '/styles.css', '/workspace.css', '/front-door.css', '/front-door.js',
                 '/session.js', '/assets/brand.svg', '/assets/intro-globe.jpg', '/assets/dm-sans.ttf',
-                '/theme.css'} | {f'/assets/fonts/{p.name}' for p in (PROJECT / 'dist' / 'assets' / 'fonts').glob('*.woff2')}
+                '/theme.css', '/theme.js', '/assets/brand-light.svg'} | {f'/assets/fonts/{p.name}' for p in (PROJECT / 'dist' / 'assets' / 'fonts').glob('*.woff2')}
 DASHBOARD_PATHS = {'/dashboard', '/dashboard/', '/dashboard.html'}
 
 

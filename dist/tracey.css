@@ -522,11 +522,62 @@ body:has(#tracey-companion:not([hidden])) #main {
   #tracey-companion.tracey-waving .tracey-arm-right {
     animation: tracey-wave 880ms ease-in-out;
   }
+  #tracey-companion.tracey-dancing .tracey-robot,
   .tracey-dance .tracey-robot {
-    animation: tracey-shuffle 1450ms ease-in-out;
+    animation: tracey-groove 760ms ease-in-out 5;
   }
+  #tracey-companion.tracey-dancing .tracey-head,
+  .tracey-dance .tracey-head {
+    animation: tracey-bob 380ms ease-in-out 10 alternate;
+  }
+  #tracey-companion.tracey-dancing .tracey-arm-left,
+  .tracey-dance .tracey-arm-left {
+    animation: tracey-arm-left 380ms ease-in-out 10 alternate;
+  }
+  #tracey-companion.tracey-dancing .tracey-arm-right,
   .tracey-dance .tracey-arm-right {
-    animation: tracey-wave 480ms ease-in-out 3 alternate;
+    animation: tracey-arm-right 380ms ease-in-out 10 alternate;
+  }
+  #tracey-companion.tracey-dancing .tracey-leg-left,
+  .tracey-dance .tracey-leg-left {
+    animation: tracey-step-left 380ms ease-in-out 10 alternate;
+  }
+  #tracey-companion.tracey-dancing .tracey-leg-right,
+  .tracey-dance .tracey-leg-right {
+    animation: tracey-step-right 380ms ease-in-out 10 alternate;
+  }
+  #tracey-companion.tracey-dancing .tracey-shadow {
+    animation: tracey-shadow 380ms ease-in-out 10 alternate;
+  }
+  @keyframes tracey-groove {
+    0%, 100% { transform: translate(0, 0) rotate(0); }
+    25% { transform: translate(-7px, -6px) rotate(-12deg); }
+    50% { transform: translate(0, 0) rotate(0); }
+    75% { transform: translate(7px, -6px) rotate(12deg); }
+  }
+  @keyframes tracey-bob {
+    from { transform: rotate(-10deg); }
+    to { transform: rotate(10deg); }
+  }
+  @keyframes tracey-arm-left {
+    from { transform: rotate(26deg); }
+    to { transform: rotate(150deg); }
+  }
+  @keyframes tracey-arm-right {
+    from { transform: rotate(-150deg); }
+    to { transform: rotate(-27deg); }
+  }
+  @keyframes tracey-step-left {
+    from { transform: rotate(8deg); }
+    to { transform: rotate(-22deg) translateY(-2px); }
+  }
+  @keyframes tracey-step-right {
+    from { transform: rotate(22deg) translateY(-2px); }
+    to { transform: rotate(-8deg); }
+  }
+  @keyframes tracey-shadow {
+    from { transform: scaleX(1); opacity: 1; }
+    to { transform: scaleX(0.75); opacity: 0.6; }
   }
   @keyframes tracey-wave {
     23%, 62% { transform: rotate(-132deg); }

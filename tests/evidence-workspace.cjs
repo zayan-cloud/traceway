@@ -232,7 +232,7 @@ async function matches(page, selector, text) {
     );
     assert.equal(
       await page.locator("#evidence-library [data-source]").count(),
-      25,
+      28,
     );
     await page.getByText("Import history", { exact: true }).click();
     await matches(

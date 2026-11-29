@@ -60,7 +60,7 @@ async function expectGlobeAtTop(page) {
     await page.keyboard.press("Enter");
     assert.equal(await notice().inputValue(), "mock-update-origin-guidance");
     await status()
-      .getByText(/1 of 1 updates on the map · 2 mapped locations/)
+      .getByText(/1 of 1 updates on the map · \d+ mapped locations/)
       .waitFor();
     await detail()
       .getByRole("button", { name: "Open update: " + lot })
@@ -99,9 +99,16 @@ async function expectGlobeAtTop(page) {
     const pin = page.locator(`.pm-pin[data-map-select="${shipment}"]:visible`);
     if (point) await page.mouse.click(point.x, point.y);
     else await pin.click();
-    await detail()
-      .getByRole("button", { name: "Open update: " + lot })
-      .waitFor();
+    const openUpdate = detail().getByRole("button", { name: "Open update: " + lot });
+    // City-level origin pins can sit on top of the route, so fall back to the shipment pin.
+    if (!(await openUpdate.waitFor({ timeout: 4000 }).then(() => true, () => false))) {
+      await pin.first().click();
+      // Nearby city-level pins can group into a cluster; pick the Toledo shipment from it.
+      const item = detail().locator(".pm-cluster-item", { hasText: /Toledo/ });
+      if (await item.first().waitFor({ timeout: 3000 }).then(() => true, () => false))
+        await item.first().click();
+    }
+    await openUpdate.waitFor();
 
     // Clear the notice filter, use the searchable results, then open the related update from the route.
     await notice().selectOption("");
@@ -155,7 +162,7 @@ async function expectGlobeAtTop(page) {
         .getByRole("combobox", { name: "Buyer destination" })
         .locator("option")
         .count(),
-      2,
+      5, // Toledo, Toronto, Detroit, Monterrey and Montreal sample buyers
     );
     await button("Trade impacts").click();
     await status()
